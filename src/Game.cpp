@@ -9,6 +9,8 @@ Game::Game()
 void Game::loadTextures()
 {
     player.Init(renderer);
+    whiteMan.Init(renderer, "whiteMan", "../assets/Mob/WhiteMan/idle.png", "../assets/Mob/WhiteMan/walk.png", 80, 80, 150, 150);
+    whiteManNPC.Init(renderer, "whiteMan", "../assets/Mob/WhiteMan/idle.png", "../assets/Mob/WhiteMan/walk.png", 80, 80, 250, 150);
 }
 
 //Game Loop
@@ -44,8 +46,8 @@ void Game::updateFPS(double dt)
 void Game::update(double delta)
 {
     player.Update(delta);
-    SDL_FRect playerC = player.getCollisionRect();
-    whiteMan.Init(renderer, "whiteMan", "../assets/Mob/WhiteMan/idle.png", "../assets/Mob/WhiteMan/walk.png", 80, 80, 150, 150);
+    whiteManNPC.Update(delta, player);
+    //whiteMan.Init(renderer, "whiteMan", "../assets/Mob/WhiteMan/idle.png", "../assets/Mob/WhiteMan/walk.png", 80, 80, 150, 150);
     //spawner.Update(renderer, delta, playerC.x, playerC.y);
 }
 
@@ -58,6 +60,7 @@ void Game::render()
     //Render Objects Here
     player.Render(renderer);
     whiteMan.Render(renderer);
+    whiteManNPC.Render(renderer);
     //spawner.Render(renderer);
 
 

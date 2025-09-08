@@ -37,7 +37,7 @@ void Mob::Init(SDL_Renderer* r, const std::string& name, const char* idleLoc, co
 }
 
 
-void Mob::Update(float dt) {
+void Mob::Update(float dt, const Player& player) {
     // If you want polymorphic Update usage (no player)
 }
 
@@ -70,7 +70,10 @@ SDL_FRect Mob::getCollisionRect()
     return {entityRect.x + 62, entityRect.y + 62, entityRect.w - 125, entityRect.h - 125};
 }
 
+void Mob::onInteract(SDL_FRect playerCollision)
+{
 
+}
 
 // void Mob::Update(float dt, float playerX, float playerY) {
 //     // Example AI movement: move toward player

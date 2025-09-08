@@ -2,6 +2,7 @@
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 #include <string>
+#include "Player.hpp"
 
 class Entity {
 protected:
@@ -13,8 +14,9 @@ public:
     Entity() = default;
     virtual ~Entity() {}
 
-    virtual void Update(float dt) = 0;
+    virtual void Update(float dt, const Player& player) = 0;
     virtual void Render(SDL_Renderer* r) = 0;
-    virtual void onInteract() {}
+    virtual void onInteract(SDL_FRect playerCollision) = 0;
+    virtual SDL_FRect getCollisionRect() = 0;
     std::string getName() const { return entityName; }
 };

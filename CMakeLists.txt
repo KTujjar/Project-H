@@ -18,6 +18,7 @@ PRIVATE
     src/Game.cpp
     src/Player.cpp
     src/Mob.cpp
+    src/NPC.cpp
     #src/Spawner.cpp
     src/Entity.cpp
 )

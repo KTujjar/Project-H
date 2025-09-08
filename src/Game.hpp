@@ -4,6 +4,7 @@
 #include "Player.hpp"
 #include "Mob.hpp"
 #include "Spawner.hpp"
+#include "NPC.hpp"
 
 
 class Game
@@ -23,6 +24,7 @@ private:
     //Iniatlize other classes
     Player player;
     Mob whiteMan;
+    NPC whiteManNPC;
     //Spawner spawner;
 
 

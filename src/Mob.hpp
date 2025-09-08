@@ -62,8 +62,9 @@ public:
               float cW, float cH, float X, float Y);
 
     //void Update(float dt, float playerX, float playerY);
-    void Update(float dt) override; // empty if you don't need generic update
+    void Update(float dt, const Player& player) override; // empty if you don't need generic update
     void Render(SDL_Renderer* r) override;
+    void onInteract(SDL_FRect playerCollision) override;
 
-    SDL_FRect getCollisionRect();
+    SDL_FRect getCollisionRect() override;
 };

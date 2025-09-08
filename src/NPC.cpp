@@ -1,0 +1,86 @@
+#include "NPC.hpp"
+
+NPC::NPC()
+{
+
+}
+
+NPC::~NPC()
+{
+    if (idleSpriteSheet) SDL_DestroyTexture(idleSpriteSheet);
+    if (walkSpriteSheet) SDL_DestroyTexture(walkSpriteSheet);
+}
+
+void NPC::Init(SDL_Renderer* r, const std::string& name, const char* idleLoc, const char* walkLoc,
+               float cW, float cH, float X, float Y) 
+{
+    this->entityName = name;
+    this->idleSpriteSheetLocation = idleLoc;
+    this->walkSpriteSheetLocation = walkLoc;
+    this->canvasWidth = cW;
+    this->canvasHeight = cH;
+
+    idleSpriteSheet = IMG_LoadTexture(r, idleLoc);
+    if(idleSpriteSheet == nullptr)
+    {
+        SDL_Log("Idle Sprite Sheet could not be loaded");
+    }
+    SDL_SetTextureScaleMode(idleSpriteSheet, SDL_SCALEMODE_NEAREST);
+
+    walkSpriteSheet = IMG_LoadTexture(r, walkLoc);
+    if(walkSpriteSheet == nullptr)
+    {
+        SDL_Log("Walk Sprite Sheet could not be loaded");
+    }
+    SDL_SetTextureScaleMode(walkSpriteSheet, SDL_SCALEMODE_NEAREST);
+
+
+    currentSpriteSheet = idleSpriteSheet;
+
+    entityRect = { X, Y, 160, 160 };
+    currentFrameRect = { 0, cH, cW, cH };
+}
+
+void NPC::Update(float dt, const Player& player) {
+    onInteract(player.getCollisionRect());
+}
+
+void NPC::Render(SDL_Renderer* r) {
+
+    const Uint32 frameDuration = 100;
+
+    int currentSpriteSheetWidth = currentSpriteSheet->w;
+
+    int animationFrames = currentSpriteSheetWidth / canvasWidth;
+
+    Uint32 ticks = SDL_GetTicks();
+    int currentFrame = (ticks / frameDuration) % static_cast<int>(animationFrames);
+    
+    currentFrameRect.x = 0 + canvasWidth * currentFrame;    
+
+    SDL_RenderTexture(r, currentSpriteSheet, &currentFrameRect, &entityRect);
+
+    SDL_FRect collisionRect = getCollisionRect();
+    
+    SDL_SetRenderDrawColor(r, 255, 255, 255, 255);
+    if(!SDL_RenderRect(r, &collisionRect))
+    {
+        SDL_Log("Collision Rect for %s not loading", entityName);
+    }
+}
+
+SDL_FRect NPC::getCollisionRect()
+{
+    return {entityRect.x + 62, entityRect.y + 62, entityRect.w - 125, entityRect.h - 125};
+}
+
+void NPC::onInteract(SDL_FRect playerCollision)
+{
+    SDL_FRect collisionNPC = getCollisionRect();
+    
+    if(SDL_HasRectIntersectionFloat(&playerCollision, &collisionNPC))
+    {
+        //Need to set up that this will log when the interact button is clicked (F or E)
+        SDL_Log("Player colliding with NPC");
+    }
+}

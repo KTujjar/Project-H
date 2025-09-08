@@ -193,7 +193,7 @@ void Player::movementController()
     }
 }
 
-SDL_FRect Player::getCollisionRect()
+SDL_FRect Player::getCollisionRect() const
 {
     return {playerRect.x + 35, playerRect.y + 30, playerRect.w - 70, playerRect.h - 55};
 }
