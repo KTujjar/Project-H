@@ -1,0 +1,16 @@
+*.exe
+*.ilk
+*.zip
+*.exp
+*.obj
+*.dll
+*.pdb
+*.nativecodeanalysis.xml
+*.lib
+*.ttf
+build
+.vs
+c_cpp_properties.json
+settings.json
+.clangd
+.DS_Store
