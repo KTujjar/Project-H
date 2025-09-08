@@ -23,7 +23,7 @@ private:
     //Iniatlize other classes
     Player player;
     Mob whiteMan;
-    Spawner spawner;
+    //Spawner spawner;
 
 
     //Initialize window variables

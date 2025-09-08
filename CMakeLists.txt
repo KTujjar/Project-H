@@ -18,7 +18,8 @@ PRIVATE
     src/Game.cpp
     src/Player.cpp
     src/Mob.cpp
-    src/Spawner.cpp
+    #src/Spawner.cpp
+    src/Entity.cpp
 )
 
 target_link_libraries(ProjectH

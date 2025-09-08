@@ -1,35 +1,69 @@
+// #pragma once
+// #include <SDL3/SDL.h>
+// #include <SDL3_image/SDL_image.h>
+
+// class Mob
+// {
+// private:
+//     const char *mobName = nullptr;
+
+//     const char *idleSpriteSheetLocation = nullptr;
+//     const char *walkSpriteSheetLocation = nullptr;
+
+//     float canvasWidth;
+//     float canvasHeight;
+
+//     SDL_Texture *idleSpriteSheet = nullptr;
+//     SDL_Texture *walkSpriteSheet = nullptr;
+
+//     SDL_FRect idleDownRect;
+//     SDL_FRect mobRect;
+// public:
+//     float movementSpeed = 100.0f;   
+
+//     SDL_FRect currentFrameRect;
+//     SDL_Texture *currentSpriteSheet = nullptr;
+
+//     //Takes Renderer | Mob Name | IdleSpriteSheet path | WalkSpriteSheet path | canvasWidth(per frame) | canvasHeight(per frame)
+//     void Init(SDL_Renderer *r, const char* name, const char* idleLoc, const char* walkLoc, float cW, float cH, float X, float Y);
+//     bool Render(SDL_Renderer *r);
+//     SDL_FRect getCollisionRect();
+//     void Update(float dt, float playerX, float playerY);
+//     Mob();
+//     ~Mob();
+// };
+
 #pragma once
-#include <SDL3/SDL.h>
-#include <SDL3_image/SDL_image.h>
+#include "Entity.hpp"
 
-class Mob
-{
+class Mob : public Entity {
 private:
-    const char *mobName = nullptr;
+    const char* idleSpriteSheetLocation = nullptr;
+    const char* walkSpriteSheetLocation = nullptr;
 
-    const char *idleSpriteSheetLocation = nullptr;
-    const char *walkSpriteSheetLocation = nullptr;
+    float canvasWidth = 0.0f;
+    float canvasHeight = 0.0f;
 
-    float canvasWidth;
-    float canvasHeight;
+    SDL_Texture* idleSpriteSheet = nullptr;
+    SDL_Texture* walkSpriteSheet = nullptr;
 
-    SDL_Texture *idleSpriteSheet = nullptr;
-    SDL_Texture *walkSpriteSheet = nullptr;
+    SDL_FRect currentFrameRect{};
+    SDL_Texture* currentSpriteSheet = nullptr;
 
-    SDL_FRect idleDownRect;
-    SDL_FRect mobRect;
-public:
     float movementSpeed = 100.0f;   
 
-    SDL_FRect currentFrameRect;
-    SDL_Texture *currentSpriteSheet = nullptr;
+    //SDL_FRect
 
-    //Takes Renderer | Mob Name | IdleSpriteSheet path | WalkSpriteSheet path | canvasWidth(per frame) | canvasHeight(per frame)
-    void Init(SDL_Renderer *r, const char* name, const char* idleLoc, const char* walkLoc, float cW, float cH, float X, float Y);
-    bool Render(SDL_Renderer *r);
-    SDL_FRect getCollisionRect();
-    void Update(float dt, float playerX, float playerY);
+public:
     Mob();
     ~Mob();
-};
 
+    void Init(SDL_Renderer* r, const std::string& name, const char* idleLoc, const char* walkLoc,
+              float cW, float cH, float X, float Y);
+
+    //void Update(float dt, float playerX, float playerY);
+    void Update(float dt) override; // empty if you don't need generic update
+    void Render(SDL_Renderer* r) override;
+
+    SDL_FRect getCollisionRect();
+};
