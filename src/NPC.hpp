@@ -2,6 +2,8 @@
 #include "Global.hpp"
 #include "Entity.hpp"
 #include "DialogeManager.hpp"
+#include <ctime>
+#include <cmath>
 
 class NPC : public Entity {
     private:
@@ -21,6 +23,8 @@ class NPC : public Entity {
 
         float movementSpeed = 100.0f;   
 
+        std::vector<DialogueLine> firstLines;
+        std::vector<DialogueLine> randomLines;
         
         DialogueManager* dialogueManager;
     public:

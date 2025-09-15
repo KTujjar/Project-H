@@ -15,6 +15,7 @@ public:
     ~DialogueManager();
 
     void setDialogue(const std::vector<DialogueLine>& lines);
+    void setActive(bool temp);
     void nextLine();
     void render();
     bool isActive() const;

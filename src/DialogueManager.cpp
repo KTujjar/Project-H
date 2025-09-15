@@ -14,14 +14,14 @@ DialogueManager::DialogueManager(SDL_Renderer* renderer, int screenWidth, int sc
 
 DialogueManager::~DialogueManager()
 {
-    if(font) TTF_CloseFont(font);
+    //if(font) TTF_CloseFont(font);
 }
 
 void DialogueManager::setDialogue(const std::vector<DialogueLine>& lines) {
     dialogue = lines;
     currentLine = 0;
-    active = true;
     visibleText = "";
+    active = true;
     charIndex = 0;
     lastUpdate = SDL_GetTicks();
 }
@@ -54,6 +54,13 @@ void DialogueManager::render() {
         SDL_Log("3");
     }
 
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    if(!SDL_RenderRect(renderer, &box))
+    {
+        SDL_Log("Collision Rect for dialogue not loading");
+    }
+
+
     // Typewriter update
     if (SDL_GetTicks() - lastUpdate > 40 && charIndex < dialogue[currentLine].text.size()) {
         visibleText += dialogue[currentLine].text[charIndex++];
@@ -71,17 +78,18 @@ void DialogueManager::render() {
     SDL_DestroyTexture(nameTexture);
 
     // Render wrapped dialogue text ERROR HERE
-    SDL_Surface* textSurface = TTF_RenderText_Blended_Wrapped(font, visibleText.c_str(), 0, {255, 255, 255, 255}, (int)(box.w - 40));
-    SDL_Texture* textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
-    
-    if(!textSurface){
-        SDL_Log("FAILED TO REnder TEXTURE: %s", SDL_GetError());
+    //SDL_Log("%s", visibleText.c_str());
+    if(visibleText.c_str() == "(null)" || visibleText.c_str() == "")
+    {
         return;
     }
 
-    if (!textTexture) {
-        SDL_Log("Failed to create texture: %s", SDL_GetError());
+    SDL_Surface* textSurface = TTF_RenderText_Blended_Wrapped(font, visibleText.c_str(), 0, {255, 255, 255, 255}, (int)(box.w - 40));
+    SDL_Texture* textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
+    
+    if(!textSurface || !textTexture){
         SDL_DestroySurface(textSurface);
+        SDL_DestroyTexture(textTexture);
         return;
     }
 
@@ -98,4 +106,8 @@ void DialogueManager::render() {
 
 bool DialogueManager::isActive() const {
     return active;
+}
+
+void DialogueManager::setActive(bool temp){
+    active = temp;
 }

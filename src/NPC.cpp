@@ -43,20 +43,25 @@ void NPC::Init(SDL_Renderer* r, const std::string& name, const char* idleLoc, co
 
     dialogueManager = new DialogueManager(r, Global::windowWidth, Global::windowHeight);
 
-    std::vector<DialogueLine> lines = {
-        {"Narrator", "It’s cold. Too cold."},
+    firstLines = {
+        {"White Man", "It’s cold. Too cold."},
         {"Unknown", "Do you hear them?"},
-        {"Narrator", "The footsteps grow louder..."}
+        {"White Man", "The footsteps grow louder..."}
     };
 
+    randomLines = {
+        {"White Man", "Look for the location of the sound"},
+        {"White Man", "What was that sound"},
+        {"White Man", "The footsteps grow louder..."}
+    };
+
+    dialogueManager->setDialogue(firstLines);
     //crashing from this
-    dialogueManager->setDialogue(lines);
+    //dialogueManager->setDialogue(lines);
 }
 
 void NPC::Update(float dt, const Player& player) {
-    if(interact)
-    {
-    }
+
 }
 
 void NPC::Dialogue()
@@ -85,8 +90,10 @@ void NPC::Render(SDL_Renderer* r) {
     {
         SDL_Log("Collision Rect for %s not loading", entityName);
     }
-
-    dialogueManager->render();
+    if(interact)
+    {
+        dialogueManager->render();
+    }
 }
 
 SDL_FRect NPC::getCollisionRect()
@@ -100,11 +107,21 @@ void NPC::onInteract(SDL_FRect playerCollision)
     
     if(SDL_HasRectIntersectionFloat(&playerCollision, &collisionNPC))
     {
+        if(interact == true)
+        {
+            dialogueManager->nextLine();
+        }
+        else if(!dialogueManager->isActive())
+        {
+            srand(time(NULL));
+            int randomLineIdx = rand() % randomLines.size();
+            dialogueManager->setDialogue({randomLines[randomLineIdx]});
+            interact = false;
+        }
         interact = true;
     }
     else
     {
         interact = false;
     }
-    SDL_Log("%d", interact);
 }
