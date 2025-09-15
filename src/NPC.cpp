@@ -9,6 +9,7 @@ NPC::~NPC()
 {
     if (idleSpriteSheet) SDL_DestroyTexture(idleSpriteSheet);
     if (walkSpriteSheet) SDL_DestroyTexture(walkSpriteSheet);
+    if (dialogueManager) delete dialogueManager;
 }
 
 void NPC::Init(SDL_Renderer* r, const std::string& name, const char* idleLoc, const char* walkLoc,
@@ -39,10 +40,27 @@ void NPC::Init(SDL_Renderer* r, const std::string& name, const char* idleLoc, co
 
     entityRect = { X, Y, 160, 160 };
     currentFrameRect = { 0, cH, cW, cH };
+
+    dialogueManager = new DialogueManager(r, Global::windowWidth, Global::windowHeight);
+
+    std::vector<DialogueLine> lines = {
+        {"Narrator", "It’s cold. Too cold."},
+        {"Unknown", "Do you hear them?"},
+        {"Narrator", "The footsteps grow louder..."}
+    };
+
+    //crashing from this
+    dialogueManager->setDialogue(lines);
 }
 
 void NPC::Update(float dt, const Player& player) {
-    onInteract(player.getCollisionRect());
+    if(interact)
+    {
+    }
+}
+
+void NPC::Dialogue()
+{
 }
 
 void NPC::Render(SDL_Renderer* r) {
@@ -67,6 +85,8 @@ void NPC::Render(SDL_Renderer* r) {
     {
         SDL_Log("Collision Rect for %s not loading", entityName);
     }
+
+    dialogueManager->render();
 }
 
 SDL_FRect NPC::getCollisionRect()
@@ -80,7 +100,11 @@ void NPC::onInteract(SDL_FRect playerCollision)
     
     if(SDL_HasRectIntersectionFloat(&playerCollision, &collisionNPC))
     {
-        //Need to set up that this will log when the interact button is clicked (F or E)
-        SDL_Log("Player colliding with NPC");
+        interact = true;
     }
+    else
+    {
+        interact = false;
+    }
+    SDL_Log("%d", interact);
 }

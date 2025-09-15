@@ -20,6 +20,7 @@ PRIVATE
     src/Mob.cpp
     src/NPC.cpp
     #src/Spawner.cpp
+    src/DialogueManager.cpp
     src/Entity.cpp
 )
 

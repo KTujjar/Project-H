@@ -91,10 +91,21 @@ void Game::processEvents()
             break;
         }
 
-
+        handleKeyboardEvent(e);
         handleMouseEvent(e);
         handleWindowEvent(e);
         player.playerController(e);
+    }
+}
+
+void Game::handleKeyboardEvent(const SDL_Event &e)
+{
+    if(e.type == SDL_EVENT_KEY_DOWN)
+    {
+        if(e.key.scancode == SDL_SCANCODE_E)
+        {
+            whiteManNPC.onInteract(player.getCollisionRect());
+        }
     }
 }
 

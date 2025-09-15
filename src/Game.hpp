@@ -17,6 +17,7 @@ private:
     void processEvents();
     void loadTextures();
     void handleWindowEvent(const SDL_Event &e);
+    void handleKeyboardEvent(const SDL_Event &e);
     void handleMouseEvent(const SDL_Event &e);
 
 

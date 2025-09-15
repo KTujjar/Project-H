@@ -1,5 +1,7 @@
 #pragma once
+#include "Global.hpp"
 #include "Entity.hpp"
+#include "DialogeManager.hpp"
 
 class NPC : public Entity {
     private:
@@ -15,7 +17,12 @@ class NPC : public Entity {
         SDL_FRect currentFrameRect{};
         SDL_Texture* currentSpriteSheet = nullptr;
 
+        bool interact = false;
+
         float movementSpeed = 100.0f;   
+
+        
+        DialogueManager* dialogueManager;
     public:
         NPC();
         ~NPC();
@@ -23,7 +30,8 @@ class NPC : public Entity {
         void Init(SDL_Renderer* r, const std::string& name, const char* idleLoc, const char* walkLoc,
                 float cW, float cH, float X, float Y);
         void Update(float dt, const Player& player) override; // empty if you don't need generic update
-        void Render(SDL_Renderer* r) override;
+        void Dialogue();
+        void Render(SDL_Renderer *r) override;
         void onInteract(SDL_FRect playerCollision) override;
 
         SDL_FRect getCollisionRect() override;
